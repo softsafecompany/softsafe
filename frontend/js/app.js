@@ -163,7 +163,7 @@ async function initHeroCarousel() {
     }
 
     function startAutoplay() {
-      slideInterval = setInterval(nextSlide, 3000); // Altera o slide a cada 2 segundos
+      slideInterval = setInterval(nextSlide, 3000); // Altera o slide a cada 3 segundos
     }
 
     // Event Listeners
