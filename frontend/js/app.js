@@ -52,7 +52,7 @@ const categoryMap = {
   design: "Design",
 };
 
-const booksGrid = document.getElementById("books-grid");
+const appsGrid = document.getElementById("apps-grid");
 const filterLinks = document.querySelectorAll(".category-link");
 const mobileFilter = document.getElementById("mobile-category-filter");
 // Removidas as referências estáticas aos elementos de pesquisa (IDs antigos)
@@ -67,6 +67,7 @@ onAuthStateChanged(auth, (user) => {
  * Inicializa a aplicação, carregando os dados do JSON e tratando skeletons
  */
 async function init() {
+  initHeroCarousel(); // Inicia o carrossel de destaque
   try {
     renderSkeletons(); // Mostra o loading antes do fetch
 
@@ -76,7 +77,7 @@ async function init() {
     allApps = await response.json();
 
     if (allApps.length === 0) {
-      booksGrid.innerHTML = `<p class="empty-msg">O catálogo está vazio. Adicione apps pelo painel de administrador.</p>`;
+      appsGrid.innerHTML = `<p class="empty-msg">O catálogo está vazio. Adicione apps pelo painel de administrador.</p>`;
       return;
     }
 
@@ -88,12 +89,100 @@ async function init() {
     }, 800);
   } catch (error) {
     console.error("SoftSafe Core Debug - Falha ao buscar catálogo:", error);
-    booksGrid.innerHTML = `
+    appsGrid.innerHTML = `
       <div class="error-state" style="text-align: center; padding: 40px; grid-column: 1/-1;">
         <i class="ph ph-warning-circle" style="font-size: 3rem; color: var(--accent-orange);"></i>
         <p style="margin: 20px 0;">Não foi possível carregar os livros. Verifique sua conexão ou as permissões do banco de dados.</p>
         <button onclick="location.reload()" class="btn-member">Tentar Novamente</button>
       </div>`;
+  }
+}
+
+/**
+ * Inicializa e controla o carrossel da seção Hero.
+ */
+async function initHeroCarousel() {
+  const slidesContainer = document.getElementById('hero-carousel-slides');
+  const dotsContainer = document.getElementById('hero-carousel-dots');
+  const nextBtn = document.getElementById('hero-next-btn');
+  const prevBtn = document.getElementById('hero-prev-btn');
+
+  if (!slidesContainer) return;
+
+  try {
+    const response = await fetch("frontend/json/apps.json");
+    const apps = await response.json();
+
+    // Usaremos as primeiras 5 apps para o carrossel, ou menos se não houver 5
+    const carouselApps = apps.slice(0, 5);
+
+    if (carouselApps.length === 0) {
+      document.getElementById('hero-carousel-section').style.display = 'none';
+      return;
+    }
+
+    // Gera os slides e os dots
+    slidesContainer.innerHTML = carouselApps.map(app => `
+      <div class="hero-slide" style="background-image: url('${app.image.replace('./frontend/', '')}')">
+        <div class="hero-slide-content">
+          <h2>${app.title}</h2>
+          <p>${app.author}</p>
+          <a href="frontend/pages/product.html?id=${app.id}" class="btn-hero-primary">Ver Detalhes</a>
+        </div>
+      </div>
+    `).join('');
+
+    dotsContainer.innerHTML = carouselApps.map((_, index) =>
+      `<div class="hero-dot" data-slide="${index}"></div>`
+    ).join('');
+
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    let currentIndex = 0;
+    let slideInterval;
+
+    function goToSlide(index) {
+      // Esconde todos os slides
+      slides.forEach(slide => slide.classList.remove('active'));
+      // Mostra o slide ativo
+      slides[index].classList.add('active');
+
+      dots.forEach(dot => dot.classList.remove('active'));
+      dots[index].classList.add('active');
+      currentIndex = index;
+    }
+
+    function nextSlide() {
+      const newIndex = (currentIndex + 1) % carouselApps.length;
+      goToSlide(newIndex);
+    }
+
+    function prevSlide() {
+      const newIndex = (currentIndex - 1 + carouselApps.length) % carouselApps.length;
+      goToSlide(newIndex);
+    }
+
+    function startAutoplay() {
+      slideInterval = setInterval(nextSlide, 3000); // Altera o slide a cada 2 segundos
+    }
+
+    // Event Listeners
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      clearInterval(slideInterval); // Para o autoplay ao clicar
+    });
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      clearInterval(slideInterval); // Para o autoplay ao clicar
+    });
+    dots.forEach(dot => dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.slide))));
+
+    goToSlide(0); // Inicia no primeiro slide
+    startAutoplay(); // Inicia o autoplay
+
+  } catch (error) {
+    console.error("Erro ao carregar o carrossel:", error);
+    document.getElementById('hero-carousel-section').style.display = 'none';
   }
 }
 
@@ -116,7 +205,7 @@ function renderSkeletons() {
   `,
     )
     .join("");
-  booksGrid.innerHTML = skeletons;
+  appsGrid.innerHTML = skeletons;
 }
 
 /**
@@ -144,7 +233,7 @@ function changeBackgroundByCategory(category) {
  * @param {string} query - Termo opcional para destaque
  */
 function renderApps(apps, query = "") {
-  booksGrid.innerHTML = apps
+  appsGrid.innerHTML = apps
     .map((app, index) => {
       const isFav = favorites.some((fav) => fav.id?.toString() === app.id.toString());
       const price = app.price;
@@ -320,7 +409,7 @@ function updateFavoritesUI() {
  * Renderiza mensagem de erro quando não há resultados
  */
 function renderNoResults(query) {
-  booksGrid.innerHTML = `
+  appsGrid.innerHTML = `
     <div class="no-results">
       <i class="ph ph-magnifying-glass"></i>
       <p>Nenhum resultado para "<strong>${query}</strong>"</p>

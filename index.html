@@ -29,26 +29,23 @@
       </div>
     </div>
 
-    <main>
+    <main role="main">
       <!-- Seção de Destaque (Hero) -->
-      <section class="hero-section">
-        <div class="hero-container">
-          <div class="hero-icon">
-            <img src="frontend/assets/favicon.png" alt="SoftSafe Core Icon" />
+      <section id="hero-carousel-section" class="hero-section">
+        <div class="hero-carousel-container">
+          <div class="hero-carousel-slides" id="hero-carousel-slides">
+            <!-- Slides serão injetados aqui pelo JavaScript -->
           </div>
-          <h1 class="poppins-bold">
-            SoftSafe<br />CORE
-          </h1>
-          <p>A sua fonte segura para os melhores apps e jogos.</p>
-          <div class="hero-buttons">
-            <a href="#books-grid" class="btn-hero-primary">Explorar Livros</a>
-            <a href="#" class="btn-hero-secondary">Saber Mais</a>
+          <button class="hero-carousel-btn prev" id="hero-prev-btn" aria-label="Anterior">&#10094;</button>
+          <button class="hero-carousel-btn next" id="hero-next-btn" aria-label="Próximo">&#10095;</button>
+          <div class="hero-carousel-dots" id="hero-carousel-dots">
+            <!-- Indicadores (dots) serão inseridos aqui -->
           </div>
         </div>
       </section>
 
       <!-- Dropdown Mobile (Exclusivo para telemóveis) -->
-      <div class="mobile-category-wrapper">
+      <!-- <div class="mobile-category-wrapper">
         <select
           class="mobile-category-select"
           id="mobile-category-filter"
@@ -62,43 +59,43 @@
           <option value="design">Design</option>
         </select>
         <i class="ph ph-caret-down select-icon"></i>
-      </div>
+      </div> -->
 
       <!-- Filtros de Categorias Desktop -->
-      <nav class="categories-nav container">
+      <!-- <nav class="categories-nav container">
         <ul class="categories-list">
           <li>
-            <a href="#" class="category-link active" data-tag="all"
-              >Todos os Livros</a
-            >
+            <button class="category-link active" data-tag="all">
+              Todos os Apps
+            </button>
           </li>
           <li>
-            <a href="#" class="category-link" data-tag="alimentacao"
-              >Alimentação Saudável</a
-            >
+            <button class="category-link" data-tag="produtividade">
+              Produtividade
+            </button>
           </li>
           <li>
-            <a href="#" class="category-link" data-tag="conto">Conto</a>
+            <button class="category-link" data-tag="jogos">Jogos</button>
           </li>
           <li>
-            <a href="#" class="category-link" data-tag="fantasias"
-              >Ficção & Fantasias</a
-            >
+            <button class="category-link" data-tag="utilitarios">
+              Utilitários
+            </button>
           </li>
           <li>
-            <a href="#" class="category-link" data-tag="romance">Romance</a>
+            <button class="category-link" data-tag="seguranca">
+              Segurança
+            </button>
           </li>
           <li>
-            <a href="#" class="category-link" data-tag="mental"
-              >Saúde Mental & Emocional</a
-            >
+            <button class="category-link" data-tag="design">Design</button>
           </li>
         </ul>
-      </nav>
+      </nav> -->
 
-      <!-- Grade de Livros (Injetada pelo JS) -->
-      <section class="books-showcase container">
-        <div id="books-grid" class="books-grid"></div>
+      <!-- Grade de Apps (Injetada pelo JS) -->
+      <section id="apps-showcase" class="apps-showcase container">
+        <div id="apps-grid" class="apps-grid"></div>
       </section>
     </main>
 

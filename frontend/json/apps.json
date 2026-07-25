@@ -3,7 +3,7 @@
     "id": 1,
     "name": "SoftSafe Organizer",
     "date": "2026-01-13",
-    "image": "./frontend/assets/midia/organizador.png",
+    "image": "/frontend/assets/midia/organizador.png",
     "title": "Organizador de Arquivos",
     "price": "00",
     "moeda": "MT",
@@ -17,19 +17,46 @@
     "media": [
       {
         "type": "image",
-        "src": "./frontend/assets/midia/organizador1.png"
+        "src": "/frontend/assets/midia/organizador1.png"
       },
       {
         "type": "image",
-        "src": "./frontend/assets/midia/organizador2.png"
+        "src": "/frontend/assets/midia/organizador2.png"
       },
       {
         "type": "image",
-        "src": "./frontend/assets/midia/organizador3.png"
+        "src": "/frontend/assets/midia/organizador3.png"
       },
       {
         "type": "video",
-        "src": "./frontend/assets/midia/organizador.mp4"
+        "src": "/frontend/assets/midia/organizador.mp4"
+      }
+    ]
+  }
+  ,
+  {
+    "id": 2,
+    "name": "Meu Novo App",
+    "date": "2024-05-21",
+    "image": "/frontend/assets/midia/novo_app.png",
+    "title": "Meu Novo App Fantástico",
+    "price": "150",
+    "moeda": "MT",
+    "size": "50 MB",
+    "version": "1.0.0",
+    "author": "Seu Nome",
+    "categoria_tag": "produtividade",
+    "compatibility": "Windows 11",
+    "description": "Esta é a descrição incrível do meu novo aplicativo. Ele faz coisas fantásticas e resolve muitos problemas. É fácil de usar e muito bonito.",
+    "download_link": "https://www.exemplo.com/download/novo_app.zip",
+    "media": [
+      {
+        "type": "image",
+        "src": "/frontend/assets/midia/screenshot1.png"
+      },
+      {
+        "type": "image",
+        "src": "/frontend/assets/midia/screenshot2.png"
       }
     ]
   }
